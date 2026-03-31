@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sherlock Barbers | Premium Grooming</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="container">
+      <div class="logo">
+        <i class="fas fa-cut"></i> Sherlock Barbers
+      </div>
+      
+      <ul class="nav-links">
+        <li><a href="#" onclick="showSection('home')">Home</a></li>
+        <li><a href="#" onclick="showSection('services')">Services</a></li>
+        <li><a href="#" onclick="showSection('about')">About</a></li>
+        <li><a href="#" onclick="showSection('booking')">Book Now</a></li>
+      </ul>
+
+      <div class="auth-buttons">
+        <button id="loginBtn" class="auth-btn" onclick="showLoginModal()">
+          <i class="fas fa-sign-in-alt"></i> Login
+        </button>
+        <button id="logoutBtn" class="auth-btn hidden" onclick="logout()">
+          <i class="fas fa-sign-out-alt"></i> Logout
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Home / Hero Section with Animation -->
+  <section id="home" class="section active">
+    <div class="hero-slider">
+      <div class="slide active" style="background-image: url('https://source.unsplash.com/random/1600x900/?barber,classic')"></div>
+      <div class="slide" style="background-image: url('https://source.unsplash.com/random/1600x900/?barbershop,luxury')"></div>
+      <div class="slide" style="background-image: url('https://source.unsplash.com/random/1600x900/?grooming,man')"></div>
+      
+      <div class="hero-content">
+        <h1>Timeless Elegance</h1>
+        <p>Premium Barbering Experience in Nairobi</p>
+        <button onclick="showSection('services')" class="btn-primary">Explore Services</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section id="services" class="section">
+    <div class="container">
+      <h2 class="section-title">Our Premium Services</h2>
+      <div id="servicesContainer" class="services-grid"></div>
+    </div>
+  </section>
+
+  <!-- About Us Section -->
+  <section id="about" class="section">
+    <div class="container">
+      <h2 class="section-title">About Sherlock Barbers</h2>
+      <div class="about-content">
+        <div class="about-text">
+          <p>Since our establishment in Nairobi, Sherlock Barbers has been dedicated to the art of traditional and modern grooming.</p>
+          <p>Our skilled barbers combine years of experience with the finest products to deliver exceptional service in a sophisticated environment.</p>
+        </div>
+        
+        <div class="features-grid">
+          <div class="feature-card">
+            <i class="fas fa-cut"></i>
+            <h3>Expert Craftsmanship</h3>
+            <p>Master barbers trained in the latest techniques</p>
+          </div>
+          <div class="feature-card">
+            <i class="fas fa-clock"></i>
+            <h3>Timely Service</h3>
+            <p>Respect for your time with efficient appointments</p>
+          </div>
+          <div class="feature-card">
+            <i class="fas fa-star"></i>
+            <h3>Luxury Experience</h3>
+            <p>Premium products and relaxing atmosphere</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Booking Section -->
+  <section id="booking" class="section">
+    <div class="container">
+      <h2 class="section-title">Book Your Appointment</h2>
+      <div class="booking-card">
+        <select id="serviceSelect" class="input">
+          <option value="">Select a Service</option>
+        </select>
+        <input type="date" id="bookingDate" class="input">
+        <input type="time" id="bookingTime" class="input">
+        <button onclick="createBooking()" class="btn-primary">Confirm Booking</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h4>Sherlock Barbers</h4>
+          <p>Premium grooming for the modern gentleman.</p>
+        </div>
+        <div class="footer-section">
+          <h4>Quick Links</h4>
+          <a href="#" onclick="showSection('services')">Services</a>
+          <a href="#" onclick="showSection('about')">About Us</a>
+          <a href="#" onclick="showSection('booking')">Book Now</a>
+        </div>
+        <div class="footer-section">
+          <h4>Contact</h4>
+          <p><i class="fas fa-map-marker-alt"></i> Nairobi, Kenya</p>
+          <p><i class="fas fa-phone"></i> +254 700 000 000</p>
+          <p><i class="fas fa-envelope"></i> info@sherlockbarbers.com</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Sherlock Barbers. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Login Modal -->
+  <div id="loginModal" class="modal hidden">
+    <div class="modal-content">
+      <span class="close-btn" onclick="closeModals()">×</span>
+      <h3>Login</h3>
+      <input type="email" id="loginEmail" placeholder="Email" class="input">
+      <input type="password" id="loginPassword" placeholder="Password" class="input">
+      <button onclick="handleLogin()" class="btn-primary">Login</button>
+      <p onclick="switchToRegister()" class="switch-link">Don't have an account? Register</p>
+    </div>
+  </div>
+
+  <!-- Register Modal -->
+  <div id="registerModal" class="modal hidden">
+    <div class="modal-content">
+      <span class="close-btn" onclick="closeModals()">×</span>
+      <h3>Register</h3>
+      <input type="text" id="regName" placeholder="Full Name" class="input">
+      <input type="email" id="regEmail" placeholder="Email" class="input">
+      <input type="password" id="regPassword" placeholder="Password" class="input">
+      <button onclick="handleRegister()" class="btn-primary">Register</button>
+      <p onclick="switchToLogin()" class="switch-link">Already have an account? Login</p>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
